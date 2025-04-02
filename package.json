@@ -1,0 +1,49 @@
+{
+  "name": "scaramucci-js",
+  "version": "1.0.0",
+  "description": "Scaramucci JS - A tool for calculating a Scaramucci in a date range",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
+    "build": "pnpm run build:ts && pnpm run build:types",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist",
+    "build:ts": "esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js --format=esm",
+    "prepublishOnly": "pnpm run test && pnpm run build",
+    "prepare": "pnpm run build"
+  },
+  "keywords": [
+    "scaramucci",
+    "scaramucci-js",
+    "scaramucci-calculator"
+  ],
+  "author": "Joseph Quinn",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-typescript": "^7.26.0",
+    "@types/jest": "^29.5.6",
+    "esbuild": "^0.25.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.8.2",
+    "cross-env": "^7.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
